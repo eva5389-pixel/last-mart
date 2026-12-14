@@ -1,0 +1,16 @@
+.mall-online-menu{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.mall-online-menu button{min-height:44px}
+#mall-room,#mall-match{position:absolute;pointer-events:auto;background:#1b2923fa;color:#fff1d4;border:1px solid #748c73;border-radius:12px;box-shadow:0 14px 40px #000a;z-index:9}
+#mall-room[hidden],#mall-match[hidden],.mall-chatbox[hidden],#mall-room [hidden],#mall-match [hidden]{display:none!important}
+#mall-room{top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));width:min(465px,calc(100vw - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))));max-height:calc(100svh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));overflow:auto;padding:14px}
+#mall-room h2{font-size:23px;margin:0 0 4px}#mall-room p{margin:7px 0;font-size:14px;line-height:1.45}#mall-room button,#mall-match button,#mall-room input,#mall-match input,#mall-room textarea{border:1px solid #8d9a7e;background:#263d32;color:#fff6e2;border-radius:7px;min-height:42px;font:600 14px system-ui;padding:7px 9px}
+#mall-room button:disabled,#mall-match button:disabled{opacity:.48}#mall-room button,#mall-match button{cursor:pointer}#mall-room .room-row,#mall-match .room-row{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0;align-items:center}
+#mall-room textarea{display:block;width:100%;resize:vertical;min-height:64px;word-break:break-all;font:13px ui-monospace,monospace}
+#mall-room .room-label{font:600 13px system-ui;color:#c9d6be;margin-top:9px}
+#mall-room .room-status{font-weight:700;color:#ffdb9b}
+#mall-match{top:calc(max(10px,env(safe-area-inset-top)) + 54px);left:max(12px,env(safe-area-inset-left));width:min(345px,calc(100vw - 24px));padding:0 7px}
+#mall-match:not([data-open="true"]){width:auto}#mall-match .mall-chatbox{padding:4px 0 9px}
+.mall-chatlog{height:clamp(72px,19svh,150px);overflow:auto;overflow-wrap:anywhere;background:#141e19;border-radius:6px;padding:7px;margin:5px 0;font:14px/1.45 system-ui}
+.mall-chatbox form{display:flex;gap:5px}.mall-chatbox input{min-width:0;flex:1}#mall-match .room-row{margin:5px 0}.mall-chatlog p{margin:0 0 4px;font:inherit}
+@media(orientation:landscape) and (max-height:470px){#mall-room{max-height:calc(100svh - 22px)}#mall-match{top:50px}.mall-chatlog{height:72px}}
+#mall-room #mall-match{position:static;width:100%!important;margin-top:12px;box-shadow:none;border-color:#576b56}
+#mall-room #mall-match .room-row{margin:5px 0}

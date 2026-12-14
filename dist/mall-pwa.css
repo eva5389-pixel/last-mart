@@ -1,0 +1,24 @@
+html,body.mall-game-page{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#121b18}
+body.mall-game-page{position:fixed;inset:0;touch-action:manipulation}
+#mall-viewport-meter{position:fixed;inset:0 auto auto 0;width:100%;height:100%;height:100svh;pointer-events:none;visibility:hidden}
+#mall-surface{position:fixed;inset:0 auto auto 0;width:var(--mall-width,100vw);height:var(--mall-height,100svh);overflow:hidden;isolation:isolate;background:#151b1b;overscroll-behavior:none}
+#mall-surface #game{display:block;width:100%!important;height:100%!important;margin:0!important;touch-action:none}
+#mall-surface #game[hidden]{display:none!important}
+#mall-install-entry{position:static;min-height:44px;padding:7px 12px;pointer-events:auto;font:700 14px system-ui;border:1px solid #8baf90;border-radius:6px;color:#fff2d9;background:#263d32}
+#mall-install-panel{position:absolute;inset:0;display:grid;place-items:center;z-index:20000;background:#0d1612db;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));box-sizing:border-box;color:#f9eed7;font:16px/1.5 system-ui;pointer-events:auto}
+#mall-install-panel[hidden]{display:none}
+#mall-install-panel .install-box{width:min(100%,460px);max-height:100%;overflow:auto;box-sizing:border-box;overscroll-behavior:contain;background:#21332a;border:1px solid #6f8b72;border-radius:13px;padding:clamp(13px,3vw,21px);box-shadow:0 12px 38px #0008}
+#mall-install-panel h2{font-size:23px;line-height:1.16;margin:0 0 9px;color:#fff0c8}
+#mall-install-panel p{margin:7px 0;color:#dde6d5}
+#mall-install-panel .install-actions{display:flex;gap:7px;flex-wrap:wrap;margin-block:11px 4px}
+#mall-install-panel button{padding:7px 10px;min-height:44px;font:700 14px system-ui;border:1px solid #8baf90;border-radius:6px;color:#fff2d9;background:#2d493b}
+#mall-install-panel button[hidden]{display:none}
+#mall-install-panel .install-main{background:#efd098;color:#15251e;border-color:#efd098}
+#mall-install-panel button:disabled{opacity:.62}
+#mall-install-panel button:focus-visible,#mall-install-entry:focus-visible{outline:2px solid #ffe390;outline-offset:2px}
+#mall-install-panel output{font-size:14px;color:#ffe2a5;min-height:20px;display:block}
+#mall-install-panel progress{width:100%;accent-color:#efd098}
+
+body.mall-game-page{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body.mall-touch #mall-lobby input,body.mall-touch #mall-lobby select,body.mall-touch #mall-room textarea,body.mall-touch #mall-match input{font-size:16px}
+body.mall-playing #game,body.mall-playing #mall-mobile .joystick,body.mall-playing #mall-mobile .actions,body.mall-playing #mall-mobile button{touch-action:none}

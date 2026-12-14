@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual"><title>末日超市｜手機與連線試玩</title>
+<meta name="theme-color" content="#15231d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="末日超市">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/mall.webmanifest">
+<link rel="apple-touch-icon" href="/mall-app-180.png">
+<link rel="icon" type="image/png" href="/mall-app-192.png"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#151b1b}canvas{width:100%;height:100%;display:block}</style><link rel="stylesheet" href="mall-mobile.css?v=polish5"><link rel="stylesheet" href="mall-online.css?v=app1"><link rel="stylesheet" href="mall-pwa.css?v=stable7">
+<body class="mall-game-page">
+<div id="mall-viewport-meter" aria-hidden="true"></div>
+<div id="mall-surface"><canvas id="game"></canvas></div>
+<script src="mall-pwa.js?v=retail12"></script>
+<script src="playcanvas.min.js"></script>
+<script>
+const phoneAssets=new URLSearchParams(location.search).get("mobile")==="1"||matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>0;
+let app=null,cam=null;
+const canvas=document.getElementById('game');
+try{app=new pc.Application(canvas,{graphicsDeviceOptions:{antialias:!phoneAssets,preserveDrawingBuffer:new URLSearchParams(location.search).get('capture')==='1'},keyboard:new pc.Keyboard(window),mouse:new pc.Mouse(canvas)});}catch(_){canvas.hidden=true;const box=document.createElement('main');box.style.cssText='position:fixed;inset:0;padding:clamp(18px,5vw,48px);color:#f8edcf;background:#1b2822;font:16px system-ui';box.innerHTML='<h1>這個瀏覽器目前無法啟用 3D</h1><p>《末日超市》需要支援 WebGL 的瀏覽器。</p><p><a style="color:#ffda93" href="./sound-check.html">先測背景音樂和遊戲音效</a></p>';document.getElementById('mall-surface').append(box);box.style.position='absolute';const install=document.createElement('button');MallPWA.bind(install);box.append(install);}
+if(app){
+MallPWA.connect(app);
+cam=new pc.Entity('Main Camera');cam.addComponent('camera');app.root.addChild(cam);
+const key=new pc.Entity('Key');key.addComponent('light',{type:'directional',color:new pc.Color(.96,.97,1),intensity:1.25});key.setEulerAngles(29,145,0);app.root.addChild(key);
+for(const n of ['MallFinalYouth','MallFinalExplorer'])app.assets.add(new pc.Asset(n,'container',{url:n+(phoneAssets?'.mobile.glb?v=1':'.glb?v=avatar-fists'),filename:n+'.glb'}));
+if(location.hostname==='127.0.0.1'&&new URLSearchParams(location.search).has('qa'))window.mallApp=app;
+}
+</script>
+<script src="mall-details.js"></script>
+<script src="mall-npc-steering.js?v=floors1"></script>
+<script src="mall-actor-gaze.js"></script>
+<script src="mall-watch.js?v=npc-props"></script>
+<script src="mall-action-timing.js?v=grasp15"></script>
+<script src="mall-film-aisle.js?v=polish5"></script>
+<script src="mall-npc-props.js"></script>
+<script src="mall-mobile.js?v=polish5"></script>
+<script src="mall-peer.js?v=1"></script>
+<script src="mall-online.js?v=ball11"></script>
+<script src="mall-hit-cue.js?v=owner7"></script>
+<script src="mall-demo-recorder.js?v=1"></script>
+<script src="mall-floors.js?v=1"></script>
+<script src="mall-basketball.js?v=2"></script>
+<script src="mall-contact.js?v=1"></script>
+<script src="mall-spatial.js?v=1"></script>
+<script src="afterMall.js?v=walk16"></script>
+<script>if(app&&cam){cam.addComponent('script');cam.script.create('afterMall');app.start();}</script></body></html>

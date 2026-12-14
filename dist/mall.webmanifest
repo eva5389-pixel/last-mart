@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "末日超市",
+  "short_name": "末日超市",
+  "description": "廢棄商場 3D 生存對戰，可單人和 NPC 玩或邀朋友連線。",
+  "start_url": "/?app=1&mobile=1",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#15231d",
+  "background_color": "#151b1b",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "/mall-app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/mall-app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/mall-app-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
